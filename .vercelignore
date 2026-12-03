@@ -1,0 +1,11 @@
+# Only what Vercel needs to build the site gets uploaded; originals, snapshots and local output stay here.
+Assets
+dist
+node_modules
+_dev-archive
+_desktop-lock-2026-12-02
+_final-2026-12-02
+.claude
+scripts
+.env*
+.vercel

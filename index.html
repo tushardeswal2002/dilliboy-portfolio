@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>DILLIBOY — Music Producer, DJ & Sound Designer</title>
+  <meta name="description" content="Dilliboy is a Delhi-based music producer, DJ and sound designer creating music and audio for artists, film, games, advertising and brands. Credits with Netflix India, Mass Appeal India, Azadi Records and Big Bang Records." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="canonical" href="https://dilliboy.com/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dilliboy.com/" />
+  <meta property="og:title" content="DILLIBOY — Music Producer, DJ & Sound Designer" />
+  <meta property="og:description" content="Music / Sound / Culture. Delhi, India." />
+  <meta property="og:image" content="https://dilliboy.com/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dilliboy",
+    "url": "https://dilliboy.com/",
+    "jobTitle": "Music Producer, DJ & Sound Designer",
+    "homeLocation": { "@type": "Place", "name": "Delhi, India" },
+    "email": "mailto:dilliboybeats@gmail.com",
+    "sameAs": ["https://instagram.com/dilliboymusic", "https://open.spotify.com/artist/37KYCGXSG8pWVFC0fQbWoh"]
+  }
+  </script>
+</head>
+<body class="is-loading">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain-css" aria-hidden="true"></div>
+
+  <!-- LOADER -->
+  <div id="loader" aria-live="polite">
+    <div class="loader-top mono"><span>DILLIBOY / SIGNAL</span><span id="coords">28.6139°N 77.2090°E</span></div>
+    <div class="loader-count"><span id="count">000</span></div>
+    <div class="loader-bar"><i id="loadbar"></i></div>
+    <div class="loader-bottom mono"><span>दिल्ली · INDIA</span><span>LOADING SOUND WORLD</span></div>
+  </div>
+
+  <!-- ENTER GATE -->
+  <div id="gate" hidden>
+    <p class="gate-kicker mono">Headphones on. Volume up.</p>
+    <div class="check" id="check">
+      <button class="check-btn" id="checkBtn" aria-pressed="false">
+        <span class="check-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="check-txt">SOUND CHECK</span><small class="mono">OCTANE</small>
+      </button>
+      <label class="check-vol">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path class="w1" d="M15.5 9a4 4 0 0 1 0 6" /><path class="w2" d="M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+        <input type="range" id="vol" min="0" max="100" step="1" value="100" aria-label="Site volume" />
+        <span class="mono" id="volVal">100</span>
+      </label>
+    </div>
+    <button id="hold" class="hold" aria-label="Hold to enter with sound">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="hold-track" cx="100" cy="100" r="92" /><circle id="holdRing" class="hold-ring" cx="100" cy="100" r="92" /></svg>
+      <span class="hold-label"><b>HOLD</b><small class="mono">to enter</small></span>
+    </button>
+    <p class="gate-hint mono" id="gateHint">Press and hold. Let it rev.</p>
+  </div>
+
+  <!-- HUD -->
+  <header class="hud" id="hud">
+    <a href="#home" class="hud-logo" data-cursor="Home">DILLIBOY<sup>दिल्ली</sup></a>
+    <nav class="hud-right">
+      <a class="hud-icon" href="https://instagram.com/dilliboymusic" target="_blank" rel="noopener" aria-label="Instagram" data-cursor="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="fill"/></svg></a>
+      <a class="hud-icon" href="https://open.spotify.com/artist/37KYCGXSG8pWVFC0fQbWoh?si=o5ngFjbgQ0aUutaapku-aGA" target="_blank" rel="noopener" aria-label="Spotify" data-cursor="Spotify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7 9.4c3.4-1 7.3-.7 10.2 1M7.6 12.5c2.8-.8 5.9-.5 8.3.9M8.2 15.4c2.2-.6 4.5-.4 6.4.7"/></svg></a>
+      <a class="hud-cta" href="#contact" data-cursor="Let's go">LET'S WORK <span>↗</span></a>
+    </nav>
+  </header>
+  <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+
+  <div class="player" id="player" hidden>
+    <button class="pl-btn" id="plToggle" aria-label="Play or pause"><i class="ico-play"></i></button>
+    <div class="pl-meta"><span class="pl-title" id="plTitle">—</span><span class="pl-sub mono" id="plSub"></span></div>
+    <canvas class="pl-wave" id="plWave" width="360" height="64" aria-label="Track progress, click to seek"></canvas>
+    <button class="pl-mute" id="plMute" aria-label="Mute"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><canvas id="cursorScope" width="120" height="120"></canvas><span class="cursor-label" id="cursorLabel"></span></div>
+
+  <main id="app">
+    <!-- 00 HERO -->
+    <section id="home" class="hero" data-shape="text" data-anchor=".hero-title" data-fit="1" data-chapter="Signal">
+      <p class="hero-kicker mono reveal-up">Music Producer · DJ · Sound Designer</p>
+      <h1 class="hero-title"><span class="sr-only">DILLIBOY</span><span class="hero-fallback" aria-hidden="true">DILLIBOY</span></h1>
+      <div class="hero-cycle" aria-label="Music, Sound, Culture"><span data-glitch>MUSIC</span><i>/</i><span data-glitch>SOUND</span><i>/</i><span data-glitch>CULTURE</span></div>
+      <div class="hero-foot">
+        <span class="mono">28.6139°N<br />77.2090°E</span>
+        <a href="#music" class="hero-scroll mono" data-cursor="Dive in"><span>SCROLL TO EXPLORE</span><i></i></a>
+        <span class="mono hero-delhi">दिल्ली ↔ WORLD</span>
+      </div>
+    </section>
+
+    <!-- 01 ABOUT -->
+    <section id="about" class="about" data-shape="orb" data-anchor=".about-photo" data-chapter="About">
+      <div class="sec-label mono"><span>01</span> About</div>
+      <div class="about-grid">
+        <figure class="about-photo" data-cursor="Look closer">
+          <img src="/media/img/misc/about-900.webp" alt="Dilliboy at work in the studio, black and white" width="900" height="1350" loading="lazy" />
+          <figcaption class="mono">DILLIBOY · STUDIO · DELHI</figcaption>
+        </figure>
+        <div class="about-copy">
+          <h2 class="display about-h" data-split>Music. Sound. Visual storytelling.</h2>
+          <p class="about-role" data-words></p>
+          <p class="about-bio" data-words></p>
+          <dl class="about-meta"></dl>
+        </div>
+      </div>
+      <div class="marquees" aria-hidden="true">
+        <div class="marquee" data-dir="1"><div class="marquee-track" id="mqCollab"></div></div>
+        <div class="marquee outline" data-dir="-1"><div class="marquee-track" id="mqLabels"></div></div>
+      </div>
+    </section>
+
+    <!-- 02 BEATS -->
+    <section id="music" class="crate" data-shape="ring" data-chapter="Beats">
+      <div class="sec-label mono"><span>02</span> Original Music</div>
+      <div class="crate-head">
+        <h2 class="display">THE CRATE</h2>
+        <p class="mono">Premium production available for licensing. Swipe through the crate. Click a record to drop it on the deck.</p>
+      </div>
+      <div class="crate-stage">
+        <div class="crate-readout" id="readout">
+          <div class="deck">
+            <div class="tt" id="tt" aria-hidden="true">
+              <div class="tt-platter" id="ttPlatter">
+                <div class="tt-mat"></div>
+                <div class="tt-rec" id="ttRec"><span class="lbl"><b id="ttLblT"></b><small id="ttLblS"></small></span></div>
+                <i class="tt-spindle"></i>
+              </div>
+              <div class="tt-arm" id="ttArm"><i class="tt-base"></i><i class="tt-rod"></i><i class="tt-head"></i></div>
+              <span class="tt-led" id="ttLed"></span>
+              <span class="tt-rpm mono">33⅓</span>
+            </div>
+            <div class="deck-info">
+              <span class="ro-idx mono" id="roIdx">01 / 09</span>
+              <h3 class="ro-title" id="roTitle">DRIFT KING</h3>
+              <div class="ro-stats">
+                <div><span class="ro-num mono" id="roBpm">96</span><small class="mono">BPM</small></div>
+                <div><span class="ro-num mono" id="roKey">Gm</span><small class="mono">KEY</small></div>
+              </div>
+            </div>
+          </div>
+          <canvas class="ro-wave" id="roWave" width="800" height="120" aria-label="Waveform, click to seek"></canvas>
+          <div class="ro-actions">
+            <button class="btn-pill" id="roPlay" data-cursor="Drop it"><i class="ico-play"></i><span>PLAY</span></button>
+            <a class="btn-ghost mono" href="#contact" data-cursor="License">License this beat ↗</a>
+          </div>
+        </div>
+        <div class="crate-ring-wrap" id="ringWrap" data-cursor="Swipe" tabindex="0" aria-label="Record crate. Swipe, drag or use the arrow keys to browse.">
+          <ul class="crate-ring" id="ring"></ul>
+          <div class="ring-nav">
+            <button class="ring-arrow" id="ringPrev" aria-label="Previous record" data-cursor="Prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <span class="mono">SWIPE THE CRATE</span>
+            <button class="ring-arrow" id="ringNext" aria-label="Next record" data-cursor="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 WORK -->
+    <section id="work" class="work" data-shape="wave" data-chapter="Work">
+      <div class="work-pin">
+        <div class="work-track" id="workTrack">
+          <div class="work-intro">
+            <div class="sec-label mono"><span>03</span> Selected Work</div>
+            <h2 class="display">FEATURED<br />TRACKS</h2>
+            <p class="mono">Records that moved. Numbers that kept moving.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 INDUSTRY -->
+    <section id="experience" class="industry" data-shape="wave" data-chapter="Industry">
+      <div class="sec-label mono"><span>04</span> Industry</div>
+      <div class="ind-grid">
+        <article class="ind ind-netflix">
+          <img class="ind-logo" src="/media/img/misc/netflix-400.webp" alt="Netflix" width="400" height="400" loading="lazy" />
+          <p class="mono ind-kicker" data-k="netflix-company"></p>
+          <h3 class="ind-title" data-k="netflix-project"></h3>
+          <p class="mono ind-role" data-k="netflix-role"></p>
+          <p class="ind-text" data-k="netflix-text"></p>
+          <a class="btn-ghost mono" data-k="netflix-url" target="_blank" rel="noopener" data-cursor="Watch">View Work ↗</a>
+        </article>
+        <article class="ind ind-suno">
+          <canvas class="suno-wave" id="sunoWave" aria-hidden="true"></canvas>
+          <img class="ind-logo" src="/media/img/misc/suno-400.webp" alt="Suno AI" width="400" height="400" loading="lazy" />
+          <p class="mono ind-kicker" data-k="suno-period"></p>
+          <h3 class="ind-title" data-k="suno-company"></h3>
+          <p class="mono ind-role" data-k="suno-role"></p>
+          <p class="ind-text" data-k="suno-text"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 LIVE -->
+    <section id="live" class="live" data-shape="scatter" data-chapter="Live">
+      <div class="sec-label mono"><span>05</span> DJ / Live Performance</div>
+      <div id="liveList"></div>
+    </section>
+
+    <!-- 06 RELEASES -->
+    <section id="releases" class="releases" data-shape="helix" data-chapter="New Music">
+      <div class="rel-pin">
+        <div class="sec-label mono"><span>06</span> New Music</div>
+        <div class="rel-grid">
+          <div class="rel-copy">
+            <h2 class="display">LATEST<br />RELEASES</h2>
+            <div class="rel-now">
+              <span class="mono" id="relIdx">01 / 04</span>
+              <h3 id="relTitle"></h3>
+              <p class="mono" id="relCredit"></p>
+              <a class="btn-pill" id="relLink" target="_blank" rel="noopener" data-cursor="Spotify"><span>LISTEN ON SPOTIFY ↗</span></a>
+            </div>
+          </div>
+          <div class="rel-stack" id="relStack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 SOUND PALETTE -->
+    <section id="genres" class="palette" data-shape="galaxy" data-chapter="Range">
+      <div class="sec-label mono"><span>07</span> Range</div>
+      <div class="pal-head">
+        <h2 class="display">SOUND PALETTE</h2>
+        <p class="mono">A moving collection of sounds. Drag a bubble to throw it, or click one to hear it. Watch the world change with it.</p>
+        <p class="mono pal-now" id="palNow">24 GENRES · NOTHING PLAYING</p>
+      </div>
+      <div class="pal-field" id="palField"></div>
+    </section>
+
+    <!-- 08 SERVICES -->
+    <section id="services" class="services" data-shape="galaxy" data-chapter="Services">
+      <div class="sec-label mono"><span>08</span> What I Do</div>
+      <ul class="svc-list" id="svcList"></ul>
+    </section>
+
+    <!-- 09 GALLERY -->
+    <section id="gallery" class="gallery" data-shape="tunnel" data-chapter="Visuals">
+      <div class="gal-pin">
+        <div class="sec-label mono"><span>09</span> Visuals</div>
+        <h2 class="gal-title display" aria-label="Gallery">GALLERY</h2>
+        <div class="gal-tunnel" id="galTunnel"><div class="gal-cam" id="galCam"></div></div>
+      </div>
+    </section>
+
+    <!-- 10 CONTACT -->
+    <section id="contact" class="contact" data-shape="floor" data-chapter="Contact">
+      <div class="sec-label mono"><span>10</span> Contact</div>
+      <h2 class="sr-only">Let's create together.</h2>
+      <div class="tapes" aria-hidden="true">
+        <div class="tape tape-a"><div class="tape-track" id="tapeA"></div></div>
+        <div class="tape tape-b"><div class="tape-track" id="tapeB"></div></div>
+      </div>
+      <div class="contact-body">
+        <div class="contact-left">
+          <p class="contact-sub">Open to collaborations, commissions, music production, sound design and creative projects.</p>
+          <button class="big-email" id="copyEmail" data-cursor="Copy"><span>dilliboybeats@gmail.com</span><small class="mono" id="copyNote">click to copy</small></button>
+          <div class="contact-links">
+            <a class="mag btn-ghost mono" href="https://instagram.com/dilliboymusic" target="_blank" rel="noopener"><span class="mag-inner">Instagram ↗</span></a>
+            <a class="mag btn-ghost mono" href="https://open.spotify.com/artist/37KYCGXSG8pWVFC0fQbWoh?si=o5ngFjbgQ0aUutaapku-aGA" target="_blank" rel="noopener"><span class="mag-inner">Spotify ↗</span></a>
+          </div>
+          <div class="contact-meta mono"><span>DELHI, INDIA</span><span id="clock">--:--:-- IST</span></div>
+        </div>
+        <a class="badge mag" id="badge" href="https://forms.gle/w33XdLvRaWB5yERF9" target="_blank" rel="noopener" aria-label="Send an enquiry" data-cursor="Let's talk">
+          <svg class="badge-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="badgeCirc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+            <text><textPath href="#badgeCirc" textLength="502">SEND ENQUIRY ✺ START A PROJECT ✺ </textPath></text>
+          </svg>
+          <span class="badge-core"><span class="mag-inner">↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer" data-shape="dot" data-anchor=".footer-dot" data-fit="1" data-chapter="Fade">
+      <p class="mono">DILLIBOY — Music Producer · DJ · Sound Designer · Delhi, India</p>
+      <nav class="mono"><a href="https://instagram.com/dilliboymusic" target="_blank" rel="noopener">Instagram</a><a href="https://open.spotify.com/artist/37KYCGXSG8pWVFC0fQbWoh?si=o5ngFjbgQ0aUutaapku-aGA" target="_blank" rel="noopener">Spotify</a><a href="mailto:dilliboybeats@gmail.com">Email</a></nav>
+      <i class="footer-dot" aria-hidden="true"></i>
+      <p class="mono footer-end">— signal fades —</p>
+      <a href="#home" class="to-top btn-ghost mono" data-cursor="Top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </main>
+
+  <!-- overlays -->
+  <div class="modal" id="videoModal" hidden role="dialog" aria-modal="true" aria-label="Live performance video">
+    <button class="modal-close mono" id="videoClose">CLOSE ✕</button>
+    <div class="modal-frame" id="videoFrame"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Gallery image">
+    <button class="modal-close mono" id="lbClose">CLOSE ✕</button>
+    <button class="lb-nav prev mono" id="lbPrev" aria-label="Previous image">←</button>
+    <img id="lbImg" alt="" />
+    <button class="lb-nav next mono" id="lbNext" aria-label="Next image">→</button>
+    <span class="lb-count mono" id="lbCount"></span>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
