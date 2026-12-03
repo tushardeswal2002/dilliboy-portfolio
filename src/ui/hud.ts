@@ -20,7 +20,13 @@ export function drawPeaks(c: HTMLCanvasElement, peaks: number[], progress: numbe
   }
 }
 
-export const accentCss = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ff1f6b';
+let accentHue: string | null = null, accentVal = '#ff1f6b';
+/** The live accent colour. Cached per --hue: getComputedStyle every frame could force a style pass. */
+export const accentCss = () => {
+  const hue = document.documentElement.style.getPropertyValue('--hue');
+  if (hue !== accentHue) { accentHue = hue; accentVal = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ff1f6b'; }
+  return accentVal;
+};
 
 export function initPlayer() {
   const el = $('#player'), btn = $('#plToggle'), title = $('#plTitle'), sub = $('#plSub'), mute = $('#plMute');
@@ -55,8 +61,12 @@ export function initCursor() {
   const cur = $('#cursor'), label = $('#cursorLabel');
   const scope = $<HTMLCanvasElement>('#cursorScope');
   const g = scope.getContext('2d')!;
-  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
-  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, seen = false;
+  cur.style.visibility = 'hidden';
+  addEventListener('pointermove', (e) => {
+    tx = e.clientX; ty = e.clientY;
+    if (!seen) { seen = true; x = tx; y = ty; cur.style.visibility = ''; }
+  }, { passive: true });
   document.addEventListener('pointerover', (e) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor], a, button');
     const txt = t?.dataset.cursor ?? '';

@@ -133,6 +133,19 @@ preload.forEach((src) => { const i = new Image(); i.onload = i.onerror = bump; i
 reel.forEach((r) => { const i = new Image(); i.onload = i.onerror = bump; i.src = reelSrc(r); reelImgs.push(i); });
 document.fonts.ready.then(bump);
 engine.preload(firstBeat.src);
+// Desktop: the first time Chrome paints the gate's blurred sound-check pills and volume slider, its graphics
+// process compiles new shaders (~200ms), which used to stall the screen and the custom cursor just as the
+// gate appeared. Paint an invisible copy once during loading instead, so that cost is paid while nothing moves.
+if (!app.touch) {
+  const warm = document.createElement('div');
+  warm.className = 'check';
+  warm.setAttribute('aria-hidden', 'true');
+  warm.inert = true;
+  warm.style.cssText = 'position:fixed;left:0;top:0;opacity:.01;pointer-events:none;z-index:101';
+  warm.innerHTML = $('#check').innerHTML.replace(/sid="[^"]*"/g, '');
+  $('#loader').appendChild(warm);
+  setTimeout(() => warm.remove(), 1200);
+}
 if (app.touch) warm(firstBeat.src).then(bump, bump);
 if (app.touch) {
   const unlock = () => {
@@ -356,7 +369,7 @@ function finishReel() {
     gsap.to(app.world, { flash: 0, duration: 0.5, ease: 'power2.out' });
     engine.levels.kick = 1;
     applyShape(activeSection);
-    // phones: once the hero has settled, prepare every chapter's formation in the background
+    // once the hero has settled, prepare every chapter's formation in the background
     gsap.delayedCall(1.5, () => app.world?.warmShapes(sections.map((s) => s.dataset.shape!)));
   }
   app.lenis?.start();

@@ -272,8 +272,8 @@ export class World {
     const visH = this.visH() * (this.touch ? Math.min(1, this.vh / this.H) : 1);
     this.reelImgs = images;
     this.reelBox = { w: visW * 0.92, h: visH * 0.86 };
-    if (!this.touch) { images.forEach((_, i) => this.prepReel(i)); return; }
-    // start once the gate's entrance animation has played; portrait and texture upload are separate jobs
+    // start once the gate's entrance animation has played; portrait and texture upload are separate jobs, so
+    // the page (and the custom cursor) never freezes as the gate appears
     setTimeout(() => {
       images.forEach((_, i) => {
         this.later(() => this.prepReel(i));
@@ -287,7 +287,7 @@ export class World {
     if (this.reelTex[i]) return;
     const im = this.reelImgs[i];
     if (!im) return;
-    const { arr, w, h } = imageShape(im, this.n, this.reelBox.w, this.reelBox.h, this.touch);
+    const { arr, w, h } = imageShape(im, this.n, this.reelBox.w, this.reelBox.h, true);
     this.cache.set(`reel-${i}`, new THREE.BufferAttribute(arr, 3));
     const tex = new THREE.Texture(im);
     tex.colorSpace = THREE.NoColorSpace; // raw sRGB in, raw sRGB out: images keep their real contrast
@@ -297,7 +297,7 @@ export class World {
     this.reelTex[i] = tex;
     this.reelSize[i] = { w, h };
   }
-  /** Phones: queue a heavy job; jobs run one at a time with a frame of breathing room between them. */
+  /** Queue a heavy job; jobs run one at a time with a frame of breathing room between them. */
   private later(job: () => void) {
     this.jobs.push(job);
     if (this.jobs.length > 1) return;
@@ -309,9 +309,8 @@ export class World {
     };
     setTimeout(run, 34);
   }
-  /** Phones: build the formations later chapters use while nothing else is happening. */
+  /** Build the formations later chapters use while nothing else is happening. */
   warmShapes(names: string[]) {
-    if (!this.touch) return;
     for (const n of names) this.later(() => { this.build(n); });
   }
 
